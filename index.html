@@ -1,310 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Income Expense Calculator</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Income Expense Calculator</title>
 
-  <!-- Tailwind (styling) aur Font Awesome (icons) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-gray-100 min-h-screen">
+    <!-- Tailwind aur FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+      <!-- Header -->
+      <header class="mb-8 text-center">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+          Income Expense Calculator
+        </h1>
+        <p class="text-gray-600">Track your finances like a pro</p>
+      </header>
 
-  <div class="container mx-auto px-4 py-8 max-w-5xl">
+      <!-- Summary area -->
+      <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-green-50 p-5 rounded-lg shadow-sm">
+            <h3 class="text-gray-600 text-sm font-medium">Total Income</h3>
+            <p id="total-income" class="text-3xl font-bold text-green-600">
+              $0.00
+            </p>
+            <div class="mt-3 h-2 bg-green-200 rounded-full overflow-hidden">
+              <div
+                id="income-bar"
+                class="h-2 bg-green-500 w-0 transition-all duration-500"
+              ></div>
+            </div>
+          </div>
 
-    <!-- Header -->
-    <header class="mb-8 text-center">
-      <h1 class="text-4xl font-bold text-gray-800 mb-2">Income Expense Calculator</h1>
-      <p class="text-gray-600">Track your finances like a pro</p>
-    </header>
+          <div class="bg-red-50 p-5 rounded-lg shadow-sm">
+            <h3 class="text-gray-600 text-sm font-medium">Total Expenses</h3>
+            <p id="total-expenses" class="text-3xl font-bold text-red-600">
+              $0.00
+            </p>
+            <div class="mt-3 h-2 bg-red-200 rounded-full overflow-hidden">
+              <div
+                id="expense-bar"
+                class="h-2 bg-red-500 w-0 transition-all duration-500"
+              ></div>
+            </div>
+          </div>
 
-    <!-- Summary area (totals + progress bars) -->
-    <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-green-50 p-5 rounded-lg shadow-sm">
-          <h3 class="text-gray-600 text-sm font-medium">Total Income</h3>
-          <p id="total-income" class="text-3xl font-bold text-green-600">$0.00</p>
-          <div class="mt-3 h-2 bg-green-200 rounded-full overflow-hidden">
-            <div id="income-bar" class="h-2 bg-green-500 w-0 transition-all duration-500"></div>
+          <div class="bg-blue-50 p-5 rounded-lg shadow-sm">
+            <h3 class="text-gray-600 text-sm font-medium">Net Balance</h3>
+            <p id="net-balance" class="text-3xl font-bold text-blue-600">
+              $0.00
+            </p>
+            <div class="mt-3 h-2 bg-blue-200 rounded-full overflow-hidden">
+              <div
+                id="balance-bar"
+                class="h-2 bg-blue-500 w-0 transition-all duration-500"
+              ></div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="bg-red-50 p-5 rounded-lg shadow-sm">
-          <h3 class="text-gray-600 text-sm font-medium">Total Expenses</h3>
-          <p id="total-expenses" class="text-3xl font-bold text-red-600">$0.00</p>
-          <div class="mt-3 h-2 bg-red-200 rounded-full overflow-hidden">
-            <div id="expense-bar" class="h-2 bg-red-500 w-0 transition-all duration-500"></div>
+      <!-- Add / Edit Entry Form -->
+      <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Add New Entry</h2>
+        <form id="entry-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1"
+                >Description</label
+              >
+              <input
+                type="text"
+                id="description"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md"
+                placeholder="Enter description"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1"
+                >Amount ($)</label
+              >
+              <input
+                type="number"
+                id="amount"
+                step="0.01"
+                min="0.01"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md"
+                placeholder="0.00"
+              />
+            </div>
           </div>
-        </div>
 
-        <div class="bg-blue-50 p-5 rounded-lg shadow-sm">
-          <h3 class="text-gray-600 text-sm font-medium">Net Balance</h3>
-          <p id="net-balance" class="text-3xl font-bold text-blue-600">$0.00</p>
-          <div class="mt-3 h-2 bg-blue-200 rounded-full overflow-hidden">
-            <div id="balance-bar" class="h-2 bg-blue-500 w-0 transition-all duration-500"></div>
+          <div class="flex space-x-4">
+            <label class="inline-flex items-center">
+              <input type="radio" name="type" value="income" checked />
+              <span class="ml-2">Income</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input type="radio" name="type" value="expense" />
+              <span class="ml-2">Expense</span>
+            </label>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Add / Edit Entry Form -->
-    <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-xl font-semibold mb-4">Add New Entry</h2>
-      <form id="entry-form" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-            <input type="text" id="description" required class="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Enter description">
+          <div class="flex space-x-3">
+            <button
+              type="submit"
+              id="submit-btn"
+              class="px-4 py-2 bg-blue-600 text-white rounded-md"
+            >
+              <i class="fas fa-plus mr-2"></i>Add Entry
+            </button>
+            <button
+              type="button"
+              id="reset-btn"
+              class="px-4 py-2 bg-gray-300 rounded-md"
+            >
+              <i class="fas fa-trash mr-2"></i>Clear All
+            </button>
           </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Amount ($)</label>
-            <input type="number" id="amount" step="0.01" min="0.01" required class="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="0.00">
-          </div>
-        </div>
+        </form>
+      </section>
 
+      <!-- Filters -->
+      <section class="bg-white rounded-lg shadow-lg p-4 mb-4">
+        <h2 class="text-lg font-semibold mb-2">Filter Entries</h2>
         <div class="flex space-x-4">
           <label class="inline-flex items-center">
-            <input type="radio" name="type" value="income" checked>
+            <input type="radio" name="filter" value="all" checked />
+            <span class="ml-2">All</span>
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="filter" value="income" />
             <span class="ml-2">Income</span>
           </label>
           <label class="inline-flex items-center">
-            <input type="radio" name="type" value="expense">
+            <input type="radio" name="filter" value="expense" />
             <span class="ml-2">Expense</span>
           </label>
         </div>
+      </section>
 
-        <div class="flex space-x-3">
-          <button type="submit" id="submit-btn" class="px-4 py-2 bg-blue-600 text-white rounded-md">
-            <i class="fas fa-plus mr-2"></i>Add Entry
-          </button>
-          <button type="button" id="reset-btn" class="px-4 py-2 bg-gray-300 rounded-md">
-            <i class="fas fa-trash mr-2"></i>Clear All
-          </button>
+      <!-- Entries list -->
+      <section class="bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-xl font-semibold mb-4">Entries</h2>
+        <div id="entries-container" class="space-y-3">
+          <p class="text-gray-500 text-center py-4">
+            No entries yet. Add your first income or expense!
+          </p>
         </div>
-      </form>
-    </section>
+      </section>
+    </div>
 
-    <!-- Filters: All / Income / Expense -->
-    <section class="bg-white rounded-lg shadow-lg p-4 mb-4">
-      <h2 class="text-lg font-semibold mb-2">Filter Entries</h2>
-      <div class="flex space-x-4">
-        <label class="inline-flex items-center">
-          <input type="radio" name="filter" value="all" checked>
-          <span class="ml-2">All</span>
-        </label>
-        <label class="inline-flex items-center">
-          <input type="radio" name="filter" value="income">
-          <span class="ml-2">Income</span>
-        </label>
-        <label class="inline-flex items-center">
-          <input type="radio" name="filter" value="expense">
-          <span class="ml-2">Expense</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Entries list -->
-    <section class="bg-white rounded-lg shadow-lg p-6">
-      <h2 class="text-xl font-semibold mb-4">Entries</h2>
-      <div id="entries-container" class="space-y-3">
-        <p class="text-gray-500 text-center py-4">No entries yet. Add your first income or expense!</p>
-      </div>
-    </section>
-
-  </div>
-
-  <script>
-    // ----------------------------
-    // 1) Data store & state vars
-    // ----------------------------
-    // localStorage se data lo (agar pehle saved ho), warna khali array
-    let entries = JSON.parse(localStorage.getItem('entries')) || [];
-    // editId: agar kisi entry ko edit kar rahe ho to uska id yahan store hoga
-    let editId = null;
-    // currentFilter: "all" / "income" / "expense"
-    let currentFilter = "all";
-
-    // ----------------------------
-    // 2) DOM elements ki references
-    // ----------------------------
-    const entryForm = document.getElementById('entry-form');
-    const resetBtn = document.getElementById('reset-btn');
-    const entriesContainer = document.getElementById('entries-container');
-    const submitBtn = document.getElementById('submit-btn');
-
-    const totalIncomeEl = document.getElementById('total-income');
-    const totalExpensesEl = document.getElementById('total-expenses');
-    const netBalanceEl = document.getElementById('net-balance');
-
-    const incomeBar = document.getElementById('income-bar');
-    const expenseBar = document.getElementById('expense-bar');
-    const balanceBar = document.getElementById('balance-bar');
-
-    // ----------------------------
-    // 3) Page load: render karo saved data
-    // ----------------------------
-    document.addEventListener('DOMContentLoaded', () => {
-      renderEntries();   // entries ko screen pe dikhana
-      updateSummary();   // totals & bars update karna
-    });
-
-    // ----------------------------
-    // 4) Form submit: add ya update entry
-    // ----------------------------
-    entryForm.addEventListener('submit', (e) => {
-      e.preventDefault(); // page reload rok do
-
-      // form se values lo
-      const description = document.getElementById('description').value.trim();
-      const amount = parseFloat(document.getElementById('amount').value);
-      const type = document.querySelector('input[name="type"]:checked').value;
-
-      // simple validation: description and amount valid honi chahiye
-      if (!description || isNaN(amount) || amount <= 0) {
-        alert('Please enter valid description and amount.');
-        return;
-      }
-
-      if (editId) {
-        // agar edit mode hai to existing entry update karo
-        entries = entries.map(entry =>
-          entry.id === editId ? { ...entry, description, amount, type, date: new Date().toISOString() } : entry
-        );
-        editId = null;
-        submitBtn.innerHTML = `<i class="fas fa-plus mr-2"></i>Add Entry`;
-      } else {
-        // nayi entry bana ke array mein push karo
-        const newEntry = { id: Date.now(), description, amount, type, date: new Date().toISOString() };
-        entries.push(newEntry);
-      }
-
-      saveEntries();
-      renderEntries();
-      updateSummary();
-      entryForm.reset();
-    });
-
-    // ----------------------------
-    // 5) Clear all button
-    // ----------------------------
-    resetBtn.addEventListener('click', () => {
-      if (confirm('Clear all entries?')) {
-        entries = [];
-        saveEntries();
-        renderEntries();
-        updateSummary();
-      }
-    });
-
-    // ----------------------------
-    // 6) Filter radio buttons
-    // ----------------------------
-    document.querySelectorAll('input[name="filter"]').forEach(radio => {
-      radio.addEventListener('change', (e) => {
-        currentFilter = e.target.value;
-        renderEntries(); // filter change hone par entries dobara render karo
-      });
-    });
-
-    // ----------------------------
-    // 7) Delete entry function
-    // ----------------------------
-    function deleteEntry(id) {
-      if (confirm('Delete this entry?')) {
-        entries = entries.filter(entry => entry.id !== id);
-        saveEntries();
-        renderEntries();
-        updateSummary();
-      }
-    }
-
-    // ----------------------------
-    // 8) Edit entry function (form ko fill karega)
-    // ----------------------------
-    function editEntry(id) {
-      const entry = entries.find(e => e.id === id);
-      if (!entry) return;
-
-      // form fields fill karo
-      document.getElementById('description').value = entry.description;
-      document.getElementById('amount').value = entry.amount;
-      document.querySelector(`input[name="type"][value="${entry.type}"]`).checked = true;
-
-      // edit mode set karo aur button text change karo
-      editId = id;
-      submitBtn.innerHTML = `<i class="fas fa-save mr-2"></i>Update Entry`;
-      // optionally: scroll to form ya form pe focus
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ----------------------------
-    // 9) Render entries (screen pe dikhana)
-    // ----------------------------
-    function renderEntries() {
-      // filter apply karo
-      let filteredEntries = entries;
-      if (currentFilter !== "all") filteredEntries = entries.filter(e => e.type === currentFilter);
-
-      if (filteredEntries.length === 0) {
-        entriesContainer.innerHTML = `<p class="text-gray-500 text-center py-4">No entries match your filter!</p>`;
-        return;
-      }
-
-      // har entry ke liye HTML banake join kar do
-      entriesContainer.innerHTML = filteredEntries.map(entry => `
-        <div class="border rounded-lg p-4 flex justify-between items-center">
-          <div>
-            <h3 class="font-medium">${entry.description}</h3>
-            <p class="text-sm text-gray-500">${new Date(entry.date).toLocaleString()}</p>
-          </div>
-          <div class="flex items-center space-x-3">
-            <span class="font-bold ${entry.type === 'income' ? 'text-green-600' : 'text-red-600'}">
-              ${entry.type === 'income' ? '+' : '-'}$${entry.amount.toFixed(2)}
-            </span>
-            <!-- Edit aur Delete -->
-            <button onclick="editEntry(${entry.id})" class="text-blue-500" title="Edit"><i class="fas fa-edit"></i></button>
-            <button onclick="deleteEntry(${entry.id})" class="text-red-500" title="Delete"><i class="fas fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ----------------------------
-    // 10) Update summary numbers and progress bars
-    // ----------------------------
-    function updateSummary() {
-      // totals (hamesha sare entries ke base pe calculate ho rahe hain)
-      const income = entries.filter(e => e.type === 'income').reduce((sum, e) => sum + e.amount, 0);
-      const expenses = entries.filter(e => e.type === 'expense').reduce((sum, e) => sum + e.amount, 0);
-      const balance = income - expenses;
-
-      // text update
-      totalIncomeEl.textContent = `$${income.toFixed(2)}`;
-      totalExpensesEl.textContent = `$${expenses.toFixed(2)}`;
-      netBalanceEl.textContent = `$${balance.toFixed(2)}`;
-
-      // progress bars: relative width set kar rahe hain
-      const max = Math.max(income, expenses, Math.abs(balance)) || 1;
-      incomeBar.style.width = `${(income / max) * 100}%`;
-      expenseBar.style.width = `${(expenses / max) * 100}%`;
-      balanceBar.style.width = `${(Math.abs(balance) / max) * 100}%`;
-
-      // net balance color green ya red
-      netBalanceEl.className = `text-3xl font-bold ${balance >= 0 ? 'text-green-600' : 'text-red-600'}`;
-    }
-
-    // ----------------------------
-    // 11) Save to localStorage
-    // ----------------------------
-    function saveEntries() {
-      localStorage.setItem('entries', JSON.stringify(entries));
-    }
-
-    // Make functions global (taaki inline onclick se access ho)
-    window.deleteEntry = deleteEntry;
-    window.editEntry = editEntry;
-  </script>
-
-</body>
+    <script src="./script.js"></script>
+  </body>
 </html>
