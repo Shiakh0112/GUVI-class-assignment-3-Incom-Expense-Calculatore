@@ -116,7 +116,7 @@ function renderEntries() {
   entriesContainer.innerHTML = filteredEntries
     .map(
       (entry) => `
-      <div class="border rounded-lg p-4 flex justify-between items-center hover:shadow-lg transition">
+      <div class="shadow-md p-8 mt-7 flex justify-between items-center hover:shadow-lg transition">
         <div>
           <h3 class="font-medium">${entry.description}</h3>
           <p class="text-sm text-gray-500">${new Date(
